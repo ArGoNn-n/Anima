@@ -1,0 +1,522 @@
+/* CSS для сайту Формула 1 - тільки HTML та CSS */
+
+/* Основні змінні кольорів F1 */
+:root {
+    --racing-red: #DC143C;
+    --racing-black: #1a1a1a;
+    --racing-white: #ffffff;
+    --racing-silver: #C0C0C0;
+    --racing-gold: #FFD700;
+    --racing-dark-gray: #2d2d2d;
+    --racing-light-gray: #f5f5f5;
+}
+
+/* Базові стилі */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: var(--racing-black);
+    color: var(--racing-white);
+    line-height: 1.6;
+}
+
+/* Навігація */
+.navigation {
+    background-color: var(--racing-dark-gray);
+    padding: 1rem 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-left: 2rem;
+    padding-right: 2rem;
+}
+
+.logo .f1-logo {
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--racing-red);
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.nav-link {
+    color: var(--racing-white);
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background-color: var(--racing-red);
+    color: var(--racing-white);
+}
+
+/* Головна сторінка - F1 Track Animation */
+.f1-track {
+    position: relative;
+    width: 100%;
+    height: 80px;
+    background: linear-gradient(90deg, var(--racing-black) 0%, var(--racing-dark-gray) 50%, var(--racing-black) 100%);
+    border-top: 3px solid var(--racing-red);
+    border-bottom: 3px solid var(--racing-red);
+    overflow: hidden;
+    margin-bottom: 2rem;
+}
+
+
+.f1-car {
+    position: absolute;
+    width: 60px;
+    height: 20px;
+    background: linear-gradient(90deg, var(--racing-red) 0%, #ff4d6d  50%, var(--racing-red) 100%);
+    border-radius: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    animation: f1-car-race 4s ease-in-out infinite;
+}
+
+.f1-car::before {
+    content: '';
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: var(--racing-black);
+    border-radius: 50%;
+    top: 6px;
+    left: 10px;
+}
+
+.f1-car::after {
+    content: '';
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: var(--racing-black);
+    border-radius: 50%;
+    top: 6px;
+    right: 10px;
+}
+
+@keyframes f1-car-race {
+    /* Кадр 1: Болід на стартовій позиції (лівий край) */
+    0% {
+        left: -100px;
+        transform: translateY(-50%) scale(1);
+        filter: brightness(1);
+    }
+    
+    /* Кадр 2: Болід прискорюється (легкий нахил вперед) */
+    14.28% {
+        left: calc(20% - 100px);
+        transform: translateY(-50%) scale(1.05) rotate(2deg);
+        filter: brightness(1.1);
+    }
+    
+    /* Кадр 3: Болід на високій швидкості (центр-ліво, ефект блуру) */
+    28.57% {
+        left: calc(40% - 100px);
+        transform: translateY(-50%) scale(1.1) rotate(0deg);
+        filter: brightness(1.2) blur(1px);
+    }
+    
+    /* Кадр 4: Болід на піковій швидкості (центр, максимальний блур) */
+    42.85% {
+        left: calc(50% - 30px);
+        transform: translateY(-50%) scale(1.15) rotate(-1deg);
+        filter: brightness(1.3) blur(2px);
+    }
+    
+    /* Кадр 5: Болід підтримує швидкість (центр-право) */
+    57.14% {
+        left: calc(60% - 30px);
+        transform: translateY(-50%) scale(1.1) rotate(1deg);
+        filter: brightness(1.2) blur(1px);
+    }
+    
+    /* Кадр 6: Болід починає гальмувати (наближається до фінішу) */
+    71.43% {
+        left: calc(80% - 30px);
+        transform: translateY(-50%) scale(1.05) rotate(-2deg);
+        filter: brightness(1.1);
+    }
+    
+    /* Кадр 7: Болід перетинає фінішну лінію (правий край, перемога) */
+    100% {
+        left: 100%;
+        transform: translateY(-50%) scale(1) rotate(0deg);
+        filter: brightness(1);
+    }
+}
+
+/* Hero секція */
+.hero {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: linear-gradient(135deg, var(--racing-black) 0%, var(--racing-dark-gray) 100%);
+}
+
+.hero-content h1 {
+    font-size: 4rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+    text-shadow: 3px 3px 6px rgba(0,0,0,0.7);
+}
+
+.red-text {
+    color: var(--racing-red);
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    color: var(--racing-silver);
+    margin-bottom: 2rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn-primary, .btn-secondary {
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--racing-red), #ff1744);
+    color: var(--racing-white);
+    box-shadow: 0 4px 15px rgba(220, 20, 60, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(220, 20, 60, 0.4);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--racing-red);
+    border: 2px solid var(--racing-red);
+}
+
+.btn-secondary:hover {
+    background: var(--racing-red);
+    color: var(--racing-white);
+}
+
+/* About секція */
+.about {
+    padding: 4rem 2rem;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.about h2 {
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.about-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+}
+
+.about-text p {
+    font-size: 1.1rem;
+    color: var(--racing-silver);
+    margin-bottom: 1.5rem;
+}
+
+.facts-card {
+    background: var(--racing-dark-gray);
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(220, 20, 60, 0.2);
+}
+
+.facts-card h3 {
+    color: var(--racing-red);
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.facts-list {
+    list-style: none;
+}
+
+.facts-list li {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1rem;
+    color: var(--racing-silver);
+}
+
+.fact-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--racing-red);
+    border-radius: 50%;
+    margin-right: 1rem;
+    animation: racing-pulse 2s ease-in-out infinite;
+}
+
+@keyframes racing-pulse {
+    0%, 100% { 
+        box-shadow: 0 0 10px var(--racing-red); 
+    }
+    50% { 
+        box-shadow: 0 0 20px var(--racing-red), 0 0 30px var(--racing-red); 
+    }
+}
+
+/* Сторінки контенту */
+.page-content {
+    padding: 4rem 2rem;
+    min-height: 70vh;
+}
+
+.page-content h1 {
+    font-size: 2.5rem;
+    color: var(--racing-white);
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+/* Таблиця етапів */
+.stages-table {
+    overflow-x: auto;
+}
+
+.stages-table table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--racing-dark-gray);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.stages-table th,
+.stages-table td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--racing-black);
+}
+
+.stages-table th {
+    background: var(--racing-red);
+    color: var(--racing-white);
+    font-weight: bold;
+}
+
+.stages-table tr:hover {
+    background: rgba(220, 20, 60, 0.1);
+}
+
+/* Команди */
+.teams-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.team-card {
+    background: var(--racing-dark-gray);
+    padding: 2rem;
+    border-radius: 10px;
+    text-align: center;
+    transition: transform 0.3s ease;
+    border-left: 4px solid var(--racing-red);
+}
+
+.team-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(220, 20, 60, 0.3);
+}
+
+.team-card h3 {
+    color: var(--racing-red);
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+}
+
+.team-card p {
+    color: var(--racing-silver);
+    margin-bottom: 1rem;
+}
+
+.team-country {
+    display: inline-block;
+    background: var(--racing-red);
+    color: var(--racing-white);
+    padding: 0.3rem 1rem;
+    border-radius: 15px;
+    font-size: 0.9rem;
+}
+
+/* Контакти - Анімація */
+.animation-section {
+    background: var(--racing-dark-gray);
+    padding: 3rem 2rem;
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.animation-section h2 {
+    color: var(--racing-red);
+    margin-bottom: 2rem;
+}
+
+.f1-animation-track {
+    position: relative;
+    width: 100%;
+    height: 450px; 
+    background: linear-gradient(90deg, 
+        var(--racing-black) 0%, 
+        var(--racing-dark-gray) 20%, 
+        var(--racing-silver) 50%, 
+        var(--racing-dark-gray) 80%, 
+        var(--racing-black) 100%);
+    border: 3px solid var(--racing-red);
+    border-radius: 50px;
+    overflow: hidden;
+    margin: 2rem 0;
+}
+
+.f1-animation-car {
+    position: absolute;
+    width: 209px;
+    height: 419px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    top: 50%;
+    transform: translateY(-50%);
+    animation: f1-frames 6s infinite ease-in-out, f1-detailed-race-move 6s linear infinite;
+}
+
+@keyframes f1-frames {
+    0% { background-image: url('f1.jpg'); }
+    14% { background-image: url('f2.jpg'); }
+    28% { background-image: url('f3.jpg'); }
+    42% { background-image: url('f4.jpg'); }
+    57% { background-image: url('f5.jpg'); }
+    71% { background-image: url('f6.jpg'); }
+    85% { background-image: url('f7.jpg'); }
+    100% { background-image: url('f1.jpg'); }
+}
+
+@keyframes f1-detailed-race-move {
+    0% {
+        left: -209px;
+    }
+    100% {
+        left: 100%;
+    }
+}
+
+.animation-description {
+    color: var(--racing-silver);
+    font-style: italic;
+}
+
+.contact-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 2rem;
+}
+
+.contact-card {
+    background: var(--racing-dark-gray);
+    padding: 2rem;
+    border-radius: 10px;
+    border-top: 4px solid var(--racing-red);
+}
+
+.contact-card h3 {
+    color: var(--racing-red);
+    margin-bottom: 1rem;
+}
+
+.contact-card p {
+    color: var(--racing-silver);
+    margin-bottom: 0.5rem;
+}
+
+/* Footer */
+footer {
+    background: var(--racing-dark-gray);
+    text-align: center;
+    padding: 2rem;
+    color: var(--racing-silver);
+    border-top: 3px solid var(--racing-red);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .navigation {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .nav-menu {
+        gap: 1rem;
+    }
+    
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+    
+    .about-content {
+        grid-template-columns: 1fr;
+    }
+    
+    .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .btn-primary, .btn-secondary {
+        width: 100%;
+        max-width: 300px;
+    }
+    
+    .teams-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .contact-info {
+        grid-template-columns: 1fr;
+    }
+}
